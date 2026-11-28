@@ -12,7 +12,7 @@ This repo holds public Claude Code skills and small standalone utilities. A skil
 
 - No machine-specific paths, usernames, or environment assumptions. A skill must work for someone who has never seen this repo before, on macOS, Linux, or Windows.
 - Prefer Python for anything beyond a one-line command; keep it in `scripts/`, invoked by the skill or its agents, so it's testable on its own.
-- Python 3.9+, no third-party dependencies in `scripts/` beyond what a skill's `README.md` documents as a requirement (e.g. `edge-tts`).
+- Python 3.10+, no third-party dependencies in `scripts/` beyond what a skill's `README.md` documents as a requirement (e.g. `edge-tts`).
 - A script that depends on an external tool checks for it up front and fails with install instructions, not partway through.
 - New `.py` files carry a `# SPDX-License-Identifier: MIT` line after the shebang (or as line 1 if there is none).
 
@@ -44,9 +44,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 
 (Windows: `.venv\Scripts\pip`, etc.) All three run in CI on every PR; a red check blocks merge.
 
-`requirements-dev.txt` pins `pytest`, `ruff`, and `pyyaml` to exact versions and is the only place those versions are written down. CI installs that same file, so `pytest`, `ruff`, and `pyyaml` are at identical versions locally and in CI, and a new `ruff` release cannot turn a green PR red on its own. Their transitive dependencies and your local Python version are not pinned; CI runs Python 3.9. To take a newer version, edit `requirements-dev.txt`, run the commands above, and fix whatever the new version reports in the same PR. `pytest` stays on the last line that supports Python 3.9 while 3.9 is the floor; the reason is in the file's own header comment.
-
-If you're changing a skill's behavior, re-run it end to end in Claude Code and describe what you verified in the PR description — not just that tests pass.
+`requirements-dev.txt` pins `pytest`, `ruff`, and `pyyaml` to exact versions and is the only place those versions are written down. CI installs that same file, so `pytest`, `ruff`, and `pyyaml` are at identical versions locally and in CI, and a new `ruff` release cannot turn a green PR red on its own. Their transitive dependencies and your local Python version are not pinned; CI runs Python 3.10. To take a newer version, edit `requirements-dev.txt`, run the commands above, and fix whatever the new version reports in the same PR. If you're changing a skill's behavior, re-run it end to end in Claude Code and describe what you verified in the PR description — not just that tests pass.
 
 ## Tests
 

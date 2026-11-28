@@ -36,7 +36,6 @@ import re
 import sys
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Optional
 
 import yaml
 
@@ -236,7 +235,7 @@ def find_skill_files(root: Path) -> list[Path]:
     return sorted(root.glob("skills/*/SKILL.md"))
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "root",
